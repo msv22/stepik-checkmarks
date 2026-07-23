@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stepik: свои галочки</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Свои галочки</h1>
+      <p class="sub">для Stepik · локально</p>
+    </div>
+  </header>
+
+  <section class="count-block">
+    <div class="count" id="count">0</div>
+    <div class="count-label" id="countLabel">уроков и шагов помечено непройденными</div>
+  </section>
+
+  <section class="controls">
+    <label class="row">
+      <span>Расширение включено</span>
+      <input type="checkbox" id="enabled" class="switch" />
+    </label>
+    <label class="row">
+      <span>Приглушать галочки Stepik у&nbsp;отмеченных</span>
+      <input type="checkbox" id="muteNative" class="switch" />
+    </label>
+    <label class="row">
+      <span>Глушить весь зелёный прогресс на сайте (не&nbsp;только отмеченное)</span>
+      <input type="checkbox" id="hideGreen" class="switch" />
+    </label>
+  </section>
+
+  <section class="hint">
+    <p><b>Как пользоваться:</b> <b>ПКМ</b> по уроку, шагу или разделу → «Свои галочки» → выберите вариант. Также: кружок&nbsp;○ у урока в оглавлении и <b>Alt&nbsp;+&nbsp;клик</b> по шагу.</p>
+  </section>
+
+  <button id="reset" class="reset">Сбросить все мои отметки</button>
+
+  <footer>Отметки хранятся только в вашем браузере. В&nbsp;аккаунт Stepik ничего не отправляется.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

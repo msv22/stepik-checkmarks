@@ -1,0 +1,116 @@
+/* Stepik: свои галочки — стили поверх сайта */
+
+/* Кнопка-переключатель рядом с названием урока.
+   Появляется при наведении на строку; если отметка стоит — видна всегда. */
+.spx-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 8px;
+  border: 2px solid #98a29b;
+  border-radius: 50%;
+  vertical-align: middle;
+  cursor: pointer;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+a:hover > .spx-btn,
+li:hover .spx-btn,
+[class*="lesson"]:hover .spx-btn,
+.spx-btn:focus-visible,
+.spx-btn.spx-on {
+  opacity: 1;
+}
+
+.spx-btn:hover {
+  border-color: #d97b00;
+  transform: scale(1.15);
+}
+
+.spx-btn:focus-visible {
+  outline: 2px solid #d97b00;
+  outline-offset: 2px;
+}
+
+/* Состояние «помечено непройденным»: пустой круг + косая черта «снято» */
+.spx-btn.spx-on {
+  border-color: #d97b00;
+  background: #fff7ec;
+}
+.spx-btn.spx-on::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 4.5px;
+  width: 19px;
+  height: 2px;
+  background: #d97b00;
+  transform: rotate(-45deg);
+  border-radius: 1px;
+}
+
+/* Приглушение родных индикаторов Stepik в отмеченной строке:
+   галочки, кружки прогресса, значки «solved/passed» становятся почти невидимыми. */
+[data-spx-marked] :is(svg, [class*="progress"], [class*="solved"], [class*="passed"], [class*="correct"], [class*="check"], [class*="score"]) {
+  filter: grayscale(1) !important;
+  opacity: 0.15 !important;
+}
+
+/* Наша кнопка не приглушается никогда */
+[data-spx-marked] .spx-btn,
+[data-spx-marked] .spx-btn::after {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Зелёные индикаторы прогресса (найдены по цвету):
+   мелкие полоски/шкалы/значки — прячем, крупные подсветки — обесцвечиваем */
+[data-spx-green="hide"] {
+  opacity: 0.06 !important;
+  filter: grayscale(1) !important;
+}
+[data-spx-green="soft"] {
+  filter: grayscale(1) !important;
+}
+
+/* Расширение выключено — убираем всё наше */
+body.spx-off .spx-btn {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spx-btn {
+    transition: none;
+  }
+}
+
+/* Всплывающее подтверждение действий из меню ПКМ */
+.spx-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(8px);
+  max-width: 80vw;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: #1c2620;
+  color: #fff;
+  border: 1px solid #d97b00;
+  font: 500 13px/1.4 system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2147483647;
+}
+.spx-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spx-toast { transition: none; }
+}

@@ -1,0 +1,152 @@
+:root {
+  --ink: #16261d;
+  --muted: #6b7a70;
+  --line: #e3e8e4;
+  --green: #2f9e5f;
+  --amber: #d97b00;
+  --amber-soft: #fff3e2;
+  --bg: #fdfdfc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 296px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 14px 16px 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Фирменный знак: перечёркнутый круг — «снятая галочка» */
+.mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--amber);
+  border-radius: 50%;
+  position: relative;
+  background: var(--amber-soft);
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 8.5px;
+  width: 34px;
+  height: 3px;
+  background: var(--amber);
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+
+h1 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sub {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.count-block {
+  padding: 14px 0 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.count {
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.count-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.controls {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+/* Переключатель */
+.switch {
+  appearance: none;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #cfd6d1;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: left 0.15s ease;
+}
+.switch:checked { background: var(--green); }
+.switch:checked::after { left: 18px; }
+.switch:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.hint {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.hint b { color: var(--ink); font-weight: 600; }
+
+.reset {
+  width: 100%;
+  padding: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #a33;
+  font: 600 12px/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.reset:hover { background: #fff5f5; border-color: #e0b7b7; }
+.reset.confirm { background: #a33; border-color: #a33; color: #fff; }
+
+footer {
+  padding-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
